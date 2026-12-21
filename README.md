@@ -1,58 +1,39 @@
-<h1 align="center">Meu Manhwa 📚🌟</h1>
+# Meu Manhwa
 
-<p align="center">
-  <b>Bem-vindo ao Meu Manhwa, um App de Recomendações de Manwha, o cantinho perfeito para compartilhar e descobrir os melhores manwhas do mundo dos quadrinhos coreanos!</b>
-</p>
+Estante de recomendações de manhwas, mangás e webtoons da comunidade Refúgio Nerdolas. Feita com React e Vite.
 
-<h2>🚀 Começando</h2>
+[Site](https://meumanhwa.vercel.app/) · [API e instruções do servidor](https://github.com/SouBeatrizKaroline/Experiment_MeuManhwa_BackEnd)
 
-<p>Quer embarcar em uma jornada pelos emocionantes manwhas? Então, siga estes passos simples:</p>
+## Usar a estante
 
-<ol>
-  <li>Acesse o app através do link: <a href="https://meumanhwa.vercel.app/">Meu Manhwa</a></li>
-  <li>Veja sugestões de manwhas, mangas e webtoons para ler.</li>
-  <li>Caso tenha sugestões... Preencha o formulário com o nome da obra, uma imagem da capa, a sinopse e, é claro, sua opinião pessoal sobre a obra! Depois, é só clicar em "Enviar" e sua recomendação estará prontinha para ser compartilhada com outros entusiastas de manwha!</li>
-</ol>
+- Em **Explorar**, pesquise por título ou sinopse, mesmo sem acentos. Ordene por novidades ou por título.
+- Abra a capa para ler a sinopse e a opinião. Use o marcador para guardar uma cópia da indicação em **Minha lista**. As cópias ficam no navegador atual e podem ser consultadas se a API estiver indisponível. Limpar os dados do site apaga a lista.
+- Em **Indicar obra**, informe título, link público da capa, sinopse e opinião. Todos os campos são públicos. Prefira imagens HTTPS que você possa compartilhar.
+- Se o envio falhar, o formulário preserva o texto enquanto a página estiver aberta. Confira a estante antes de repetir uma solicitação sem confirmação.
 
-<h2>🎉 Recursos</h2>
+## Executar localmente
 
-<p>Dê uma olhada nos recursos incríveis que preparamos para você:</p>
+Com Node.js 24 e npm, inicie a [API](https://github.com/SouBeatrizKaroline/Experiment_MeuManhwa_BackEnd) em outro terminal com `npm ci` e `npm run demo`. Esse modo inicia uma estante vazia em memória. Para persistir as indicações, configure o MongoDB na API e use `npm start`.
 
-<ul>
-  <li><b>Explore Manwhas:</b> Navegue por uma vasta coleção de sugestões para leituras, com manwhas, mangas e webtoons indicados por pessoas da comunidade do Refúgio Nerdolas.</li>
-  <li><b>Adicione Recomendações:</b> Compartilhe seus manwhas favoritos com outros leitores! Preencha o formulário com o nome da obra, uma imagem da capa, a sinopse e sua opinião pessoal para ajudar outros a encontrar novas histórias emocionantes para ler.</li>
-</ul>
+Na raiz deste repositório, execute
 
-<h2>⚙️ Tecnologias Utilizadas</h2>
+```sh
+npm ci
+npm run dev
+```
 
-<p>Nosso app foi construído com as tecnologias mais modernas e poderosas:</p>
+Abra o endereço informado pelo Vite, geralmente `http://localhost:5173`. Em desenvolvimento, a interface consulta `http://127.0.0.1:3333/manhwas`. Para mudar o servidor, copie `.env.example` para `.env.local`, ajuste `VITE_API_URL` para a origem da API **sem** o caminho `/manhwas` e reinicie o Vite. Libere a origem da interface em `CORS_ORIGINS` no servidor, se configurada.
 
-<ul>
-  <li><b>React:</b> Construindo uma frontend envolvente e responsivo.</li>
-  <li><b>Swagger:</b> Documentação interativa da API, para facilitar o entendimento dos endpoints e parâmetros disponíveis.</li>
-  <li><b>Vercel:</b> Hospedando o frontend de forma transparente.</li>
-</ul>
+## Testar e publicar
 
-<h2>📞 Contato</h2>
+| Comando | Resultado |
+| --- | --- |
+| `npm test` | Testa busca, ordenação, lista local, links e tratamento das respostas da API. |
+| `npm run build` | Gera a versão estática em `dist/`. |
+| `npm run preview` | Serve localmente o último build. |
 
-<p>Tem alguma pergunta, sugestão ou recomendação para nossa API? Fale com a gente em <a href="mailto:ebeatrizkaroline@gmail.com">ebeatrizkaroline@gmail.com</a>. Estamos ansiosos para ouvir sua opinião!</p>
+A compilação usa `VITE_API_URL` quando definida e, por padrão, usa `https://meumanhwa-backend.onrender.com`. Para testar o build com a API local, defina a variável antes de compilar. No provedor, configure a URL HTTPS, o comando de build e o diretório `dist`. Variáveis com prefixo `VITE_` são públicas. Mantenha as credenciais e o token de moderação apenas no servidor.
 
-<hr>
+## Comunidade
 
-<p align="center">
-  <b>Esperamos que você aproveite o uso do App de Recomendações de Manwha e compartilhe suas melhores descobertas com outros apaixonados por manwhas! Divirta-se e descubra novas histórias emocionantes! 🎉📚</b>
-</p>
-
-<p align="center">
-  <b>E não se esqueça de seguir o Refúgio Nerdolas nas redes sociais para mais conteúdo sobre cultura nerd, animes, jogos e muito mais!</b>
-</p>
-
-<p align="center">
-  <a href="https://www.youtube.com/@refugionerdolas">YouTube</a> |
-  <a href="https://www.instagram.com/refugionerdolas/">Instagram</a> |
-  <a href="https://www.tiktok.com/@refugionerdolas">TikTok</a>
-</p>
-
-<p align="center">
-  <b>Siga o Refugio Nerdolas nas redes sociais para não perder nenhuma novidade e assistir a conteúdos incríveis!</b>
-</p>
+SouCodigo em parceria com o Refúgio Nerdolas · [YouTube](https://www.youtube.com/@refugionerdolas) · [Instagram](https://www.instagram.com/refugionerdolas/) · [TikTok](https://www.tiktok.com/@refugionerdolas) · [Contato](mailto:ebeatrizkaroline@gmail.com)
